@@ -8,7 +8,8 @@ Input formats:
   CSV   with a `question` column (optional `id` column)
   TXT   one question per line
 Output: JSON list of {id, question, answer, citations, invalid_citations, unseen_citations, mode, elapsed, usage, error}.
-Progress is saved after every question; re-running with --resume skips ids already answered.
+Progress is saved after every question. With --resume, successful answers are reused
+when both the question ID and text match. Failed or edited questions run again.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import logging
 import sys
 import time
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import get_settings  # noqa: E402
@@ -48,6 +50,18 @@ def load_questions(path: Path) -> list[dict]:
     return out
 
 
+def save_checkpoint(path: Path, rows: list[dict]) -> None:
+    """Replace the checkpoint once the new JSON has been fully written."""
+    fh = NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    temp_path = Path(fh.name)
+    try:
+        with fh:
+            json.dump(rows, fh, indent=2, ensure_ascii=False)
+        temp_path.replace(path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("questions")
@@ -59,26 +73,37 @@ def main():
     ap.add_argument("--no-reranker", action="store_true")
     ap.add_argument("--provider")
     ap.add_argument("--model")
-    ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--resume", action="store_true", help="reuse successful answers with matching IDs and question text")
     ap.add_argument("--trace", action="store_true", help="include the full tool trace in the output")
     args = ap.parse_args()
     logging.basicConfig(level=logging.WARNING)
 
-    s = get_settings(llm_provider=args.provider, llm_model=args.model)
-    from rag.agent import RAGSystem
-
-    rag = RAGSystem(s)
     qs = load_questions(Path(args.questions))
     out_path = Path(args.output)
-    done = {}
+    saved = {}
     if args.resume and out_path.exists():
-        done = {r["id"]: r for r in json.loads(out_path.read_text(encoding="utf-8"))}
-    results = list(done.values())
+        saved = {
+            (row["id"], row["question"]): row
+            for row in json.loads(out_path.read_text(encoding="utf-8"))
+            if not row.get("error")
+        }
+
+    results = {}
+    pending = []
+    for n, q in enumerate(qs, 1):
+        row = saved.get((q["id"], q["question"]))
+        if row is None:
+            pending.append((n, q))
+        else:
+            results[n] = row
+
+    if pending:
+        from rag.agent import RAGSystem
+
+        rag = RAGSystem(get_settings(llm_provider=args.provider, llm_model=args.model))
 
     t0 = time.time()
-    for n, q in enumerate(qs, 1):
-        if q["id"] in done:
-            continue
+    for n, q in pending:
         print(f"[{n}/{len(qs)}] {q['id']}: {q['question'][:100]}", flush=True)
         res = rag.answer(q["question"], agent_mode=not args.no_agent, max_steps=args.max_steps, top_k=args.top_k,
                          use_reranker=False if args.no_reranker else None)
@@ -96,15 +121,19 @@ def main():
         }
         if args.trace:
             row["trace"] = res["trace"]
-        results.append(row)
-        out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+        results[n] = row
+        save_checkpoint(out_path, [results[i] for i in sorted(results)])
         print(f"    -> {len(res['citations'])} citations, {res['elapsed']}s{'  ERROR: ' + res['error'] if res.get('error') else ''}")
+
+    ordered = [results[i] for i in sorted(results)]
+    if not pending:
+        save_checkpoint(out_path, ordered)
 
     if args.csv:
         with open(args.csv, "w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(["id", "question", "answer", "citations"])
-            for r in results:
+            for r in ordered:
                 w.writerow([r["id"], r["question"], r["answer"], " ".join(r["citations"])])
     print(f"Done: {len(results)} answers -> {out_path} ({time.time() - t0:.0f}s)")
 
