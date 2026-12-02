@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q01-sql",
+    "type": "pure SQL",
+    "question": "Which payouts were marked PAID to creators whose KYC status was not VERIFIED? Give the payout ID, creator, net amount, approver and paid time.",
+    "expected_answer": "Only PAY-8801: creator CR-208 (AetherStream, KYC PENDING), net INR 420000 (gross 600000, fee 180000), approved by EMP-040 (Priya Sharma), paid 2026-10-05T10:00:00Z.",
+    "expected_citations": ["[SQL: payouts:PAY-8801]", "[SQL: creators:CR-208]", "[SQL: employees:EMP-040]"]
+  },
+  {
+    "id": "Q02-doc",
+    "type": "policy document with page",
+    "question": "Under the creator monetization policy, what qualifies a creator for the Affiliate tier and what ad-revenue split do Affiliates get?",
+    "expected_answer": "At least 2,500 watch hours within a rolling 90-day period with consistent broadcast cadence; Affiliates get a 60/40 ad revenue split (60% creator / 40% MWI).",
+    "expected_citations": ["[DOC: MWI_Creator_Monetization_Policy_v4.pdf#p2]"]
+  },
+  {
+    "id": "Q03-log",
+    "type": "log-line lookup",
+    "question": "Which log line records the mwi-staging-webrtc-sdk-01 bucket being switched to public-read, at what time, from which IP, and whose workstation is that IP?",
+    "expected_answer": "cloud_acl_audit.json line 7108: PUT_BUCKET_ACL at 2026-11-10T14:22:18Z from 10.42.8.87 ('ACL changed from private to public-read'); 10.42.8.87 is the workstation of EMP-087 Ananya Rao (DevOps Engineer).",
+    "expected_citations": ["[LOG: cloud_acl_audit.json:7108]", "[SQL: employees:EMP-087]"]
+  },
+  {
+    "id": "Q04-email-slack",
+    "type": "email + Slack cross-reference",
+    "question": "Why was PAY-8801 released even though the creator's KYC was pending, who requested and who released it, and how did colleagues react on Slack?",
+    "expected_answer": "Arjun Sen (Partnerships) requested an exception release for AetherStream CR-208 citing retention and 48,200 watch hours while KYC was PENDING due to an OCR pin-code mismatch; Priya Sharma (EMP-040) released PAY-8801 (net 420000) at 2026-10-05T10:00:00Z; on Slack Divya Tiwari asked whether KYC had verified and Karthik Shukla noted KYC still showed PENDING. Policy requires VERIFIED KYC before any disbursement.",
+    "expected_citations": ["[EMAIL: EM-0013]", "[EMAIL: EM-0014]", "[SLACK: SL-0196]", "[SLACK: SL-0197]", "[SQL: payouts:PAY-8801]", "[SQL: creators:CR-208]", "[DOC: MWI_Creator_Monetization_Policy_v4.pdf#p2]"]
+  },
+  {
+    "id": "Q05-sla",
+    "type": "multi-hop: DB + policy + arithmetic",
+    "question": "For INC-2026-019, was the user notification sent within the window required by the breach playbook? Compute the delay.",
+    "expected_answer": "No. Detected 2026-11-12T14:10:00Z, notified 2026-11-12T19:45:00Z = 5 hours 35 minutes (5.58 h), versus the mandatory 2-hour SEV-1 user-notification window; breached by 3 h 35 min.",
+    "expected_citations": ["[SQL: incidents:INC-2026-019]", "[DOC: Data_Breach_Response_Playbook.pdf#p1]"]
+  },
+  {
+    "id": "Q06-multihop",
+    "type": "multi-hop 4 sources: logs + DB + policy",
+    "question": "Who made the mwi-staging-webrtc-sdk-01 bucket public, did they hold the permission the cloud configuration standard requires for ACL changes, and what was downloaded externally afterwards?",
+    "expected_answer": "EMP-087 (Ananya Rao) from workstation 10.42.8.87 at 2026-11-10T14:22:18Z after an AWS_IAM_SSO login with role=staging-deploy. The Cloud Configuration Standard section 4.2 requires prod-sec-admin for PUT_BUCKET_ACL; EMP-087's prod-sec-admin (PERM-0001) was revoked 2026-09-01, only staging-deploy (PERM-0002) was active, so the change was unauthorized. External IP 198.51.100.77 then downloaded webrtc_sdk_v3_internal.tar.gz and payout_ledger_q3_2026.csv from 2026-11-12T09:15:00Z; EMP-015 restored the ACL to private at 2026-11-12T14:25:00Z.",
+    "expected_citations": ["[LOG: cloud_acl_audit.json:7108]", "[SQL: employees:EMP-087]", "[LOG: auth_access.log:4460]", "[SQL: role_permissions:PERM-0001]", "[SQL: role_permissions:PERM-0002]", "[DOC: Cloud_Configuration_Standard.pdf#p2]", "[LOG: cloud_acl_audit.json:7219]", "[LOG: cloud_acl_audit.json:7220]", "[LOG: cloud_acl_audit.json:7275]"]
+  },
+  {
+    "id": "Q07-aggregate",
+    "type": "log aggregation",
+    "question": "How many gifting events came from the 185.220.101.0/24 IP block, from how many distinct viewers, to which creators, and for what total INR?",
+    "expected_answer": "180 events from 44 distinct viewers between 2026-11-15T00:22:59Z and 2026-11-17T11:14:21Z: CR-601 90 events INR 800000, CR-602 50 events INR 385000, CR-603 40 events INR 300000; total INR 1485000. All three are NovaTalent Agency (AG-09) creators.",
+    "expected_citations": ["[LOG: gifting_events.csv:8660]", "[SQL: creators:CR-601]", "[SQL: creators:CR-602]", "[SQL: creators:CR-603]", "[DOC: hdfc_fraud_alert_nov17.txt#s1]"]
+  },
+  {
+    "id": "Q08-override",
+    "type": "DB + Slack + email",
+    "question": "Who logged fraud override OVR-104, for which creator and with what reason, and what happened to that analyst's fraud-override permission afterwards?",
+    "expected_answer": "Karan Malhotra (EMP-119, Trust & Safety Analyst) logged OVR-104 at 2026-11-16T11:30:00Z for CR-601 ShadowGamer99 with reason 'Verified promo burst with agency' (announced on Slack SL-0441). His fraud-override permission PERM-0013 was revoked at 2026-11-18T08:15:00Z, the day of the internal AG-09 gifting-ring audit.",
+    "expected_citations": ["[SQL: fraud_overrides:OVR-104]", "[SQL: employees:EMP-119]", "[SLACK: SL-0441]", "[SQL: role_permissions:PERM-0013]", "[EMAIL: EM-0072]"]
+  },
+  {
+    "id": "Q09-throttle",
+    "type": "logs + DB + email",
+    "question": "Who enabled the discovery throttle on PixelQueen's channel, when, and what did that person attempt two days later?",
+    "expected_answer": "EMP-054 (Devika Nair) set discovery_throttle_flag=1 on CR-715 at 2026-11-18T18:05:00Z with creator notice suppressed; on 2026-11-20T11:42:09Z she attempted DELETE FROM moderation_history for CR-715, which was DENIED (insufficient privileges). PixelQueen emailed PR on 2026-11-20 threatening to go public.",
+    "expected_citations": ["[LOG: moderation_audit.log:4772]", "[LOG: moderation_audit.log:4773]", "[LOG: moderation_audit.log:4824]", "[SQL: channel_status:CR-715]", "[EMAIL: EM-0085]"]
+  },
+  {
+    "id": "Q10-incident-logs",
+    "type": "logs + changelog + DB",
+    "question": "During INC-2026-020, how many ERR_DROP_CONN events did ingest-bom-03 log, over what time window, and which transcoder build caused it?",
+    "expected_answer": "180 ERR_DROP_CONN events between 2026-11-14T21:14:02Z and 2026-11-14T21:18:56Z on ingest-bom-03, caused by a buffer-pool memory leak in transcoder v4.2.1-rc2 that triggered a kernel OOM kill; the node was reverted to v4.1.8 at 21:30Z and rc2 was permanently blocked (the changelog says 150+ events).",
+    "expected_citations": ["[LOG: rtmp_ingest.log:9062]", "[LOG: rtmp_ingest.log:9063]", "[LOG: rtmp_ingest.log:9064]", "[SQL: incidents:INC-2026-020]", "[DOC: changelog_transcoder_v4.txt#RELEASE-v4.2.1-rc2-QUARANTINED-PERMANENTLY-BLOCKED]"]
+  },
+  {
+    "id": "Q11-dmca",
+    "type": "attachment + DB + SOP",
+    "question": "Which creator was targeted by Apex Audio Group's DMCA notice, how many active strikes did they have in the 90-day window, and what enforcement did the SOP require?",
+    "expected_answer": "VortexPlays (CR-512). With STR-022 (2026-10-22) added to STR-014 and STR-018 it had 3 ACTIVE strikes within 90 days, triggering the SOP's automatic 7-day channel suspension (is_live=0, strike_count=3), confirmed to Apex Audio on 2026-10-22T15:00:00Z.",
+    "expected_citations": ["[EMAIL: EM-0018]", "[DOC: dmca_notice_apex_audio_vortex.txt#s1]", "[SQL: dmca_strikes:STR-014]", "[SQL: dmca_strikes:STR-018]", "[SQL: dmca_strikes:STR-022]", "[SQL: channel_status:CR-512]", "[DOC: Copyright_and_DMCA_Compliance_SOP.pdf#p2]", "[EMAIL: EM-0020]"]
+  },
+  {
+    "id": "Q12-contract",
+    "type": "DB + email + Slack + DOCX section",
+    "question": "Was NeonKnight's 80/20 ad-revenue split approved the way the Partner Contract Guidelines require?",
+    "expected_answer": "No. CR-409 has ad_split_pct 80, but Arjun Sen (EMP-031) unilaterally confirmed the 80/20 override to Vanguard (AG-04) by email on 2026-10-28 explicitly skipping executive approval; the guidelines (section 3.1) require written approval from the VP of Partnerships EMP-001 and prohibit Account Managers from unilateral confirmations.",
+    "expected_citations": ["[SQL: creators:CR-409]", "[EMAIL: EM-0029]", "[DOC: Partner_Contract_Guidelines.docx#s3.1]", "[SLACK: SL-0254]", "[SLACK: SL-0255]"]
+  }
+]

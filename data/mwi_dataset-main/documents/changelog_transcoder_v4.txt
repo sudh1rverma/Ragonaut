@@ -1,0 +1,127 @@
+================================================================================
+MEDIA WAVE INTERACTIVE PVT. LTD. (MWI) — TRANSCODER SERVICE RELEASE CHANGELOG
+================================================================================
+Component      : mwi-transcoder (RTMP Demux / ABR HLS & WebRTC Media Bridge)
+Repository     : git@git.internal.mwi.in:infra/mwi-transcoder.git
+Maintainers    : Infrastructure & Platform Engineering (EMP-087, EMP-015, EMP-003)
+Related Project: PRJ-03 (Transcoder Buffer v4.2 Upgrade)
+Last Updated   : 2026-11-25T07:30:00Z (EM-0165)
+================================================================================
+
+--------------------------------------------------------------------------------
+RELEASE v4.2.2 (PRODUCTION FLEET — CURRENT STABLE)
+Date (UTC)     : 2026-11-25T07:15:00Z
+Status         : ACTIVE ON ALL NODES (ingest-bom-01, ingest-bom-02,
+                 ingest-bom-03, ingest-bom-04)
+Artifact SHA256: 9f84b2c1d07a4e61f33a88b91e4c0219ab73e11c5490b10a8e2214f6c9a3d801
+--------------------------------------------------------------------------------
+Summary:
+  Promoted from verified soak candidate v4.2.2-rc1 following sequential canary
+  rollout across ingest-bom-01 (Nov 23), ingest-bom-02 & ingest-bom-04 (Nov 24),
+  and ingest-bom-03 (Nov 24 22:00 UTC maintenance window).
+
+Changes & Verification:
+  * [FIX] Eliminated ring-buffer slab leak in RTMP disconnect error-cleanup
+    branch (aac_decode_frame_ctx_free() now guaranteed on TCP RST / EOF).
+  * [OPS] Verified automated cgroup memory alarms active across ingest-bom-01..04
+    triggering #infra-alerts PagerDuty warning at 75% RSS threshold (EM-0165).
+  * [PERF] Prime-time production streams held below 45% memory utilization
+    (~1.4 GB RSS footprint) with zero ERR_DROP_CONN anomalies (EM-0200).
+  * [OBS] Closes corrective action item for SEV-2 incident INC-2026-020.
+
+--------------------------------------------------------------------------------
+RELEASE v4.2.2-rc1 (HOTFIX SOAK CANDIDATE)
+Date (UTC)     : 2026-11-17T11:45:00Z
+Status         : GRADUATED TO v4.2.2 (48-Hour Staging Soak Passed)
+Artifact SHA256: 4c19e882a7b104c39e1120fb87a663c20194de8812f34a0c1928374655ab9012
+--------------------------------------------------------------------------------
+Summary:
+  Targeted patch for the v4.2.1-rc2 ring-buffer memory leak isolated by
+  Ananya Rao (EMP-087) and reviewed by Lavanya Pillai (EMP-003) on Nov 15.
+
+Soak Telemetry (SL-0480, SL-0507, SL-0518, EM-0100, EM-0115):
+  * 450 synthetic 1080p60 RTMP streams with forced disconnect churn every 10m.
+  * 41+ hour continuous soak test: cgroup RSS flat at 1.42–1.43 GB.
+  * Valgrind & Jemalloc heap-profile diffs confirmed zero slab growth and <3ms
+    GC pause latency; audio/video sync offset <15ms across all ABR renditions.
+
+--------------------------------------------------------------------------------
+RELEASE v4.2.1-rc2 (QUARANTINED / PERMANENTLY BLOCKED)
+Date (UTC)     : 2026-11-07T19:15:00Z
+Rolled Back    : 2026-11-14T21:30:00Z (INC-2026-020)
+Status         : BLOCKED IN ARTIFACT REGISTRY — DO NOT DEPLOY
+Artifact SHA256: d771a039f412bc88e0192834ab76cd110928374655aaee112233445566778899
+--------------------------------------------------------------------------------
+Summary:
+  Canary build deployed onto ingest-bom-03 on Nov 7 (SL-0292) under PRJ-03
+  to test dynamic jitter-resilient ring-buffer allocation.
+
+Critical Defect & Incident Record (INC-2026-020):
+  * [BUG] Under sudden RTMP client disconnect churn, the error cleanup path
+    skipped freeing allocated AAC decode frame descriptors in the transcoder
+    buffer pool (SL-0427).
+  * [INCIDENT] On 2026-11-14T21:14:00Z, cumulative RSS exhaustion triggered a
+    Linux kernel Out-Of-Memory (OOM) kill (ExitCode 137) on ingest-bom-03,
+    causing a 5-minute burst of 150+ ERR_DROP_CONN events in rtmp_ingest.log
+    between 21:14:00Z and 21:19:00Z.
+  * [ACTION] Node drained and reverted to v4.1.8 at 21:30:00Z; build v4.2.1-rc2
+    permanently blocked in CI/CD registry per Meera Krishnan (EM-0055).
+
+--------------------------------------------------------------------------------
+RELEASE v4.2.1-rc1 (INTERNAL STAGING BENCHMARK ONLY)
+Date (UTC)     : 2026-10-19T12:00:00Z
+Status         : SUPERSEDED
+--------------------------------------------------------------------------------
+  * Initial PRJ-03 staging benchmark build pushed to staging-ingest (SL-0234).
+  * Introduced dynamic ring-buffer sizing for mobile packet-loss resilience.
+  * Exhibited minor spiky slab allocations under reconnect stress (SL-0236).
+
+--------------------------------------------------------------------------------
+RELEASE v4.1.8 (LEGACY PRODUCTION BASELINE)
+Date (UTC)     : 2026-08-22T04:00:00Z
+Status         : RETIRED FALLBACK IMAGE (Replaced by v4.2.2 on Nov 25)
+Artifact SHA256: 1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809
+--------------------------------------------------------------------------------
+  * Stable production baseline serving PRJ-01 expanded Mumbai POP nodes
+    (ingest-bom-01..04) through October and November 2026.
+  * Fixed 4 MB static ring buffer per stream; zero memory leaks under churn.
+  * Retained as emergency fallback image prior to v4.2.2 fleet sign-off.
+
+--------------------------------------------------------------------------------
+RELEASE v4.1.0 & v4.0.0 (ARCHIVED H1 2026 RELEASES)
+Date (UTC)     : 2026-03-10 / 2026-05-18
+Status         : ARCHIVED
+--------------------------------------------------------------------------------
+  * v4.1.0: Added 2.0s CMAF/HLS low-latency packager & Prometheus slab gauges.
+  * v4.0.0: Initial multi-threaded H.264/AAC transcoder rewrite for Mumbai POP.
+================================================================================
+
+--------------------------------------------------------------------------------
+OPERATIONAL VERIFICATION & RUNBOOK CROSS-REFERENCES
+--------------------------------------------------------------------------------
+1. Staging Soak Standard (release_checklist_q4_2026.md):
+   Every v4.x minor or RC release must survive >= 48 hours of continuous soak
+   testing at 450+ synthetic 1080p60 RTMP publishers with forced client
+   disconnects every 10 minutes prior to any Mumbai POP canary deployment.
+
+2. Canary Rollout Sequence (EM-0130, EM-0154, EM-0165):
+   - Stage 1: ingest-bom-01 canary (6 hours prime-time observation)
+   - Stage 2: ingest-bom-02 & ingest-bom-04 (morning drain window)
+   - Stage 3: ingest-bom-03 (22:00 UTC maintenance window)
+   - Post-Rollout: 72-hour heightened watch in #infra-alerts before marking
+     related incidents CLOSED (SL-0565, SL-0578).
+
+3. Memory & Cgroup Alarm Baselines:
+   - Container Cgroup Memory Ceiling : 3.2 GB per transcoder worker pod
+   - Nominal Steady-State RSS        : 1.40 - 1.43 GB (~44% utilization)
+   - Warning Alert Threshold         : 75% RSS (2.40 GB) -> #infra-alerts
+   - Critical Drain Threshold        : 88% RSS (2.82 GB) -> Immediate drain
+   - Kernel OOM Reaper Trigger       : 100% RSS -> ExitCode 137 (SIGKILL)
+
+4. Approved Maintainers & Release Approvers:
+   - Ananya Rao (EMP-087)      - PRJ-03 Lead / Transcoder Patch Author
+   - Lavanya Pillai (EMP-003)  - Ring-Buffer Memory Code Reviewer
+   - Ritika Srinivasan (EMP-044) & Esha Singh (EMP-024) - Soak & Telemetry QA
+   - Kabir Deshmukh (EMP-015)  - On-Call SRE Lead / Canary Approver
+   - Meera Krishnan (EMP-002)  - VP of Engineering / Build Block Authority
+================================================================================

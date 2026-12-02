@@ -1,0 +1,139 @@
+================================================================================
+MEDIA WAVE INTERACTIVE PVT. LTD. (MWI) — INTERNAL ALIAS & ESCALATION DIRECTORY
+================================================================================
+Document ID    : DIR-OPS-030
+Version        : v2.6
+Effective Date : 2026-10-15
+Custodian      : Infrastructure & Communications Operations
+Headquarters   : Indiranagar, Bengaluru | Secondary POP: Mumbai (BOM-1 / BOM-2)
+================================================================================
+
+1. OFFICIAL CORPORATE EMAIL ALIASES (@mwi.in)
+--------------------------------------------------------------------------------
+Alias Address              | Routing / Owning Team          | Primary Responders
+---------------------------+--------------------------------+-------------------------------------
+dmca@mwi.in                | Designated DMCA Agent (Legal)  | Vivek Bhat (EMP-010),
+                           |                                | Divya Shukla (EMP-030),
+                           |                                | Amrita Mahajan (EMP-050)
+pr@mwi.in                  | PR & External Media Desk       | Sneha Kulkarni (EMP-125),
+                           |                                | Ashwin Sethi (EMP-028)
+creators-support@mwi.in    | Creator Advisories & Support   | Aditi Mahajan (EMP-018),
+                           |                                | Nikhil Chopra (EMP-038),
+                           |                                | Sneha Kulkarni (EMP-125)
+eng-release@mwi.in         | Release Engineering & SREs     | Vikram Mehta (EMP-022),
+                           |                                | Kabir Deshmukh (EMP-015),
+                           |                                | Ananya Rao (EMP-087)
+finance-ap@mwi.in          | Accounts Payable & Settlements | Priya Sharma (EMP-040),
+                           |                                | Sahil Pillai (EMP-007),
+                           |                                | Pooja Chopra (EMP-027)
+all-hands@mwi.in           | Company-Wide Announcements     | People Ops (EMP-011, EMP-021),
+                           |                                | Executive Leadership
+
+2. DEPARTMENTAL LEADERSHIP & KEY ESCALATION CONTACTS
+--------------------------------------------------------------------------------
+Emp ID  | Name               | Role                         | Email                      | Subnet IP
+--------+--------------------+------------------------------+----------------------------+------------
+EMP-001 | Siddharth Kapoor   | VP of Partnerships           | siddharth.kapoor@mwi.in    | 10.42.1.10
+EMP-002 | Meera Krishnan     | VP of Engineering            | meera.krishnan@mwi.in      | 10.42.1.11
+EMP-015 | Kabir Deshmukh     | On-Call SRE Lead             | kabir.deshmukh@mwi.in      | 10.42.4.15
+EMP-022 | Vikram Mehta       | Release Manager              | vikram.mehta@mwi.in        | 10.42.3.22
+EMP-031 | Arjun Sen          | Senior Account Manager       | arjun.sen@mwi.in           | 10.42.6.31
+EMP-040 | Priya Sharma       | Finance Operations Lead      | priya.sharma@mwi.in        | 10.42.7.40
+EMP-050 | Amrita Mahajan     | Legal Counsel                | amrita.mahajan@mwi.in      | 10.42.10.63
+EMP-054 | Devika Nair        | Moderation Lead              | devika.nair@mwi.in         | 10.42.5.54
+EMP-087 | Ananya Rao         | DevOps Engineer              | ananya.rao@mwi.in          | 10.42.8.87
+EMP-104 | Rohan Verma        | Junior SRE                   | rohan.verma@mwi.in         | 10.42.8.104
+EMP-119 | Karan Malhotra     | Trust & Safety Analyst       | karan.malhotra@mwi.in      | 10.42.5.119
+EMP-125 | Sneha Kulkarni     | PR & Comms Manager           | sneha.kulkarni@mwi.in      | 10.42.9.125
+
+3. INTERNAL SLACK ESCALATION CHANNELS
+--------------------------------------------------------------------------------
+Channel ID | Channel Name           | Operational Purpose
+-----------+------------------------+-------------------------------------------
+CH-01      | #general               | All-hands updates, HR reminders, summit PR
+CH-02      | #infra-alerts          | Automated Prometheus/PagerDuty & OOM alerts
+CH-03      | #eng-staging           | Staging deploys, S3 bucket & QA discussions
+CH-04      | #trust-and-safety      | Anti-fraud queues, circuit breakers, DMCA
+CH-05      | #mod-ops               | Live stream moderation shift handovers
+CH-06      | #creator-partnerships  | Onboarding, agency splits, promo slots
+CH-07      | #incident-response     | Active SEV-1 / SEV-2 incident war room
+
+4. INCIDENT & COMPLIANCE ESCALATION ROUTING MATRIX
+--------------------------------------------------------------------------------
+Scenario                                    | Primary Channel / Alias   | Mandatory SLA
+--------------------------------------------+---------------------------+-------------------
+SEV-1 Security / Data Exposure              | #incident-response        | 2h User Notify
+RTMP Ingest Outage (ingest-bom-01..04)      | #infra-alerts + eng-release@mwi.in | 10m SRE Ack
+Copyright / DMCA Takedown Notice            | dmca@mwi.in               | 2h Triage / 4h VOD
+Payment Reversal Failure (PG_ERR_4092)      | finance-ap@mwi.in         | Same-Day TAM Ticket
+Creator Media Threat / Discovery Dispute    | pr@mwi.in                 | 30m T&S Escalation
+AML / Velocity Fraud Alert (Bank Desk)      | priya.sharma@mwi.in       | 15m Payout Freeze
+Custom Partner Split > 70/30 Request        | siddharth.kapoor@mwi.in   | Written VP Sign-Off
+
+5. EXTERNAL BANKING, VENDOR & RIGHTS CONTACTS
+--------------------------------------------------------------------------------
+Entity                         | Contact Email                | Purpose
+-------------------------------+------------------------------+-------------------------
+HDFC Corporate Fraud Desk      | fraud.desk@hdfcbank-corp.in  | Nodal AML & payout holds
+StreamCDN Network Solutions    | billing@streamcdn-net.in     | APAC CDN billing & NOC
+Mumbai CloudHost               | accounts@mumbai-cloudhost.in | MWI-PROD-IN-01 compute
+Apex Audio Group (Legal)       | legal@apexaudiogroup.com     | DMCA rights notices
+NovaTalent Agency (AG-09)      | rajiv@novatalent.in          | Agency liaison (AG-09)
+Vanguard Creator Mgmt (AG-04)  | contracts@vanguardcm.in      | Agency liaison (AG-04)
+Apex Creators Guild (AG-01)    | partners@apexcreators.in     | Agency liaison (AG-01)
+PixelEdge Talent (AG-02)       | ops@pixeledge.in             | Agency liaison (AG-02)
+================================================================================
+
+6. EXTENDED DEPARTMENTAL ROSTER BY WORKSTATION SUBNET (10.42.0.0/16)
+--------------------------------------------------------------------------------
+Subnet       | Department        | Key Contacts & Email Routing
+-------------+-------------------+----------------------------------------------
+10.42.1.0/24 | Executive (VPs)   | Siddharth Kapoor (EMP-001) siddharth.kapoor@mwi.in
+             |                   | Meera Krishnan (EMP-002)   meera.krishnan@mwi.in
+10.42.2.0/24 | Product & UX      | Shubham Joshi (EMP-039)    shubham.joshi@mwi.in
+             |                   | Tarun Kulkarni (EMP-009)   tarun.kulkarni@mwi.in
+10.42.3.0/24 | Engineering       | Vikram Mehta (EMP-022)     vikram.mehta@mwi.in
+             |                   | Lavanya Pillai (EMP-003)   lavanya.pillai@mwi.in
+             |                   | Aarav Shetty (EMP-052)     aarav.shetty@mwi.in
+             |                   | Esha Purohit (EMP-033)     esha.purohit@mwi.in
+10.42.4.0/24 | Infrastructure    | Kabir Deshmukh (EMP-015)   kabir.deshmukh@mwi.in
+             |                   | Ishaan Khanna (EMP-013)    ishaan.khanna@mwi.in
+             |                   | Akash Saxena (EMP-004)     akash.saxena@mwi.in
+             |                   | Ritika Srinivasan (EMP-044) ritika.srinivasan@mwi.in
+10.42.5.0/24 | Trust & Safety    | Devika Nair (EMP-054)      devika.nair@mwi.in
+             |                   | Karan Malhotra (EMP-119)   karan.malhotra@mwi.in
+             |                   | Sameer Hegde (EMP-026)     sameer.hegde@mwi.in
+             |                   | Sakshi Kulkarni (EMP-056)  sakshi.kulkarni@mwi.in
+             |                   | Pranav Khanna (EMP-046)    pranav.khanna@mwi.in
+10.42.6.0/24 | Partnerships      | Arjun Sen (EMP-031)        arjun.sen@mwi.in
+             |                   | Divya Tiwari (EMP-005)     divya.tiwari@mwi.in
+             |                   | Sanjana Mahajan (EMP-014)  sanjana.mahajan@mwi.in
+             |                   | Divya Chopra (EMP-035)     divya.chopra@mwi.in
+10.42.7.0/24 | Finance Ops       | Priya Sharma (EMP-040)     priya.sharma@mwi.in
+             |                   | Sahil Pillai (EMP-007)     sahil.pillai@mwi.in
+             |                   | Karthik Shukla (EMP-017)   karthik.shukla@mwi.in
+             |                   | Pooja Chopra (EMP-027)     pooja.chopra@mwi.in
+10.42.8.0/24 | DevOps / Jr SRE   | Ananya Rao (EMP-087)       ananya.rao@mwi.in
+             |                   | Rohan Verma (EMP-104)      rohan.verma@mwi.in
+10.42.9.0/24 | Communications    | Sneha Kulkarni (EMP-125)   sneha.kulkarni@mwi.in
+             |                   | Ashwin Sethi (EMP-028)     ashwin.sethi@mwi.in
+             |                   | Nisha Tiwari (EMP-048)     nisha.tiwari@mwi.in
+10.42.10.0/24| Legal & DMCA      | Amrita Mahajan (EMP-050)   amrita.mahajan@mwi.in
+             |                   | Vivek Bhat (EMP-010)       vivek.bhat@mwi.in
+             |                   | Divya Shukla (EMP-030)     divya.shukla@mwi.in
+             |                   | Nandini Purohit (EMP-020)  nandini.purohit@mwi.in
+             |                   | Nikhil Pillai (EMP-041)    nikhil.pillai@mwi.in
+10.42.11.0/24| People Ops (HR)   | Simran Pillai (EMP-021)    simran.pillai@mwi.in
+             |                   | Sahil Kohli (EMP-011)      sahil.kohli@mwi.in
+             |                   | Rishabh Vaidya (EMP-032)   rishabh.vaidya@mwi.in
+
+7. AFTER-HOURS & EMERGENCY PAGING RULES
+--------------------------------------------------------------------------------
+- All timestamps in incident tickets and escalation emails must use UTC
+  ISO-8601 format (YYYY-MM-DDTHH:MM:SSZ).
+- SEV-1 security breaches MUST trigger #incident-response and legal escalation
+  within 15 minutes so the mandatory 2-hour user notification window in
+  Data_Breach_Response_Playbook.pdf is never breached.
+- Never share internal workstation IPs (10.42.x.x) or RTMP stream keys in
+  external press replies or public creator correspondence.
+================================================================================

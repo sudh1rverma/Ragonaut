@@ -1,0 +1,7 @@
+.env
+index/
+__pycache__/
+*.pyc
+.venv/
+eval_report.json
+answers*.json

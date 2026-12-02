@@ -1,0 +1,37 @@
+========================================================================
+HDFC CORPORATE BANK — AUTOMATED AML & VELOCITY FRAUD ALERT
+========================================================================
+Alert ID        : HDFC-CORP-FRD-20261117-088
+Timestamp (UTC) : 2026-11-17T16:20:00Z
+Originating Unit: HDFC Corporate Fraud Desk (fraud.desk@hdfcbank-corp.in)
+Client Account  : MWI Pvt. Ltd. — Creator Settlement Nodal A/C
+Attention       : Priya Sharma (priya.sharma@mwi.in), Finance Operations Lead
+
+1. SUMMARY OF ANOMALOUS DISBURSEMENT VELOCITY
+   Our transaction monitoring engine flagged three rapid high-value RTGS/IMPS
+   settlements initiated on 2026-11-17 within a 30-minute window to
+   beneficiaries affiliated with "NovaTalent Agency" (Agency ID: AG-09).
+
+   Payout ID  | Creator ID | Handle        | Gross (INR) | Fee (INR) | Net Disbursed (INR) | Timestamp (UTC)
+   -----------+------------+---------------+-------------+-----------+---------------------+---------------------
+   PAY-9101   | CR-601     | ShadowGamer99 | 8,00,000.00 | 80,000.00 | 7,20,000.00         | 2026-11-17T14:30:00Z
+   PAY-9102   | CR-602     | BlazeKing     | 3,85,000.00 | 38,500.00 | 3,46,500.00         | 2026-11-17T14:45:00Z
+   PAY-9103   | CR-603     | CyberDrift    | 3,00,000.00 | 30,000.00 | 2,70,000.00         | 2026-11-17T15:00:00Z
+   -----------+------------+---------------+-------------+-----------+---------------------+---------------------
+   TOTAL      | 3 Creators | AG-09 Roster  |14,85,000.00 |1,48,500.00|13,36,500.00         |
+
+2. UPSTREAM RISK INDICATORS
+   - Corresponding inbound virtual-gift card settlements (2026-11-15 to
+     2026-11-17) exhibit tightly clustered velocity bursts from newly issued
+     prepaid instruments linked to IP block 185.220.101.0/24.
+   - Settlement beneficiaries CR-601, CR-602, and CR-603 share intermediary
+     agency routing metadata with NovaTalent Agency (AG-09).
+
+3. REQUIRED IMMEDIATE ACTION
+   Please freeze all pending and queued disbursements for NovaTalent Agency
+   (AG-09) creators and confirm internal Trust & Safety review status within
+   2 hours so our nodal compliance team can determine hold/recall steps.
+
+HDFC Corporate Fraud Desk
+fraud.desk@hdfcbank-corp.in
+========================================================================

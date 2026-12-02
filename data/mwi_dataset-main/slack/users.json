@@ -1,0 +1,602 @@
+[
+  {
+    "user_id": "U-001",
+    "emp_id": "EMP-001",
+    "name": "Siddharth Kapoor",
+    "display_name": "siddharth.kapoor",
+    "role": "VP of Partnerships",
+    "department": "Partnerships",
+    "email": "siddharth.kapoor@mwi.in",
+    "is_admin": true
+  },
+  {
+    "user_id": "U-002",
+    "emp_id": "EMP-002",
+    "name": "Meera Krishnan",
+    "display_name": "meera.krishnan",
+    "role": "VP of Engineering",
+    "department": "Engineering",
+    "email": "meera.krishnan@mwi.in",
+    "is_admin": true
+  },
+  {
+    "user_id": "U-003",
+    "emp_id": "EMP-003",
+    "name": "Lavanya Pillai",
+    "display_name": "lavanya.pillai",
+    "role": "Backend Engineer",
+    "department": "Engineering",
+    "email": "lavanya.pillai@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-004",
+    "emp_id": "EMP-004",
+    "name": "Akash Saxena",
+    "display_name": "akash.saxena",
+    "role": "Cloud Network Engineer",
+    "department": "Infrastructure",
+    "email": "akash.saxena@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-005",
+    "emp_id": "EMP-005",
+    "name": "Divya Tiwari",
+    "display_name": "divya.tiwari",
+    "role": "Creator Onboarding Specialist",
+    "department": "Partnerships",
+    "email": "divya.tiwari@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-006",
+    "emp_id": "EMP-006",
+    "name": "Tarun Doshi",
+    "display_name": "tarun.doshi",
+    "role": "Content Moderator",
+    "department": "Trust & Safety",
+    "email": "tarun.doshi@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-007",
+    "emp_id": "EMP-007",
+    "name": "Sahil Pillai",
+    "display_name": "sahil.pillai",
+    "role": "Accounts Payable Specialist",
+    "department": "Finance",
+    "email": "sahil.pillai@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-008",
+    "emp_id": "EMP-008",
+    "name": "Yash Sinha",
+    "display_name": "yash.sinha",
+    "role": "Social Media Specialist",
+    "department": "Communications",
+    "email": "yash.sinha@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-009",
+    "emp_id": "EMP-009",
+    "name": "Tarun Kulkarni",
+    "display_name": "tarun.kulkarni",
+    "role": "UX Designer",
+    "department": "Product",
+    "email": "tarun.kulkarni@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-010",
+    "emp_id": "EMP-010",
+    "name": "Vivek Bhat",
+    "display_name": "vivek.bhat",
+    "role": "DMCA Operations Specialist",
+    "department": "Legal",
+    "email": "vivek.bhat@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-011",
+    "emp_id": "EMP-011",
+    "name": "Sahil Kohli",
+    "display_name": "sahil.kohli",
+    "role": "People Operations Partner",
+    "department": "HR",
+    "email": "sahil.kohli@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-012",
+    "emp_id": "EMP-012",
+    "name": "Divya Sinha",
+    "display_name": "divya.sinha",
+    "role": "Platform Engineer",
+    "department": "Engineering",
+    "email": "divya.sinha@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-013",
+    "emp_id": "EMP-013",
+    "name": "Ishaan Khanna",
+    "display_name": "ishaan.khanna",
+    "role": "Site Reliability Engineer",
+    "department": "Infrastructure",
+    "email": "ishaan.khanna@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-014",
+    "emp_id": "EMP-014",
+    "name": "Sanjana Mahajan",
+    "display_name": "sanjana.mahajan",
+    "role": "Creator Onboarding Specialist",
+    "department": "Partnerships",
+    "email": "sanjana.mahajan@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-015",
+    "emp_id": "EMP-015",
+    "name": "Kabir Deshmukh",
+    "display_name": "kabir.deshmukh",
+    "role": "On-Call SRE Lead",
+    "department": "Infrastructure",
+    "email": "kabir.deshmukh@mwi.in",
+    "is_admin": true
+  },
+  {
+    "user_id": "U-016",
+    "emp_id": "EMP-016",
+    "name": "Maya Mukherjee",
+    "display_name": "maya.mukherjee",
+    "role": "Trust & Safety Analyst",
+    "department": "Trust & Safety",
+    "email": "maya.mukherjee@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-017",
+    "emp_id": "EMP-017",
+    "name": "Karthik Shukla",
+    "display_name": "karthik.shukla",
+    "role": "Payroll & Payouts Associate",
+    "department": "Finance",
+    "email": "karthik.shukla@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-018",
+    "emp_id": "EMP-018",
+    "name": "Aditi Mahajan",
+    "display_name": "aditi.mahajan",
+    "role": "Creator Communications Associate",
+    "department": "Communications",
+    "email": "aditi.mahajan@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-019",
+    "emp_id": "EMP-019",
+    "name": "Sahil Wagh",
+    "display_name": "sahil.wagh",
+    "role": "UX Designer",
+    "department": "Product",
+    "email": "sahil.wagh@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-020",
+    "emp_id": "EMP-020",
+    "name": "Nandini Purohit",
+    "display_name": "nandini.purohit",
+    "role": "Compliance Analyst",
+    "department": "Legal",
+    "email": "nandini.purohit@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-021",
+    "emp_id": "EMP-021",
+    "name": "Simran Pillai",
+    "display_name": "simran.pillai",
+    "role": "People Operations Partner",
+    "department": "HR",
+    "email": "simran.pillai@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-022",
+    "emp_id": "EMP-022",
+    "name": "Vikram Mehta",
+    "display_name": "vikram.mehta",
+    "role": "Release Manager",
+    "department": "Engineering",
+    "email": "vikram.mehta@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-023",
+    "emp_id": "EMP-023",
+    "name": "Harish Pandey",
+    "display_name": "harish.pandey",
+    "role": "Frontend Engineer",
+    "department": "Engineering",
+    "email": "harish.pandey@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-024",
+    "emp_id": "EMP-024",
+    "name": "Esha Singh",
+    "display_name": "esha.singh",
+    "role": "Systems Engineer",
+    "department": "Infrastructure",
+    "email": "esha.singh@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-025",
+    "emp_id": "EMP-025",
+    "name": "Amrita Sinha",
+    "display_name": "amrita.sinha",
+    "role": "Creator Onboarding Specialist",
+    "department": "Partnerships",
+    "email": "amrita.sinha@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-026",
+    "emp_id": "EMP-026",
+    "name": "Sameer Hegde",
+    "display_name": "sameer.hegde",
+    "role": "Policy Enforcement Specialist",
+    "department": "Trust & Safety",
+    "email": "sameer.hegde@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-027",
+    "emp_id": "EMP-027",
+    "name": "Pooja Chopra",
+    "display_name": "pooja.chopra",
+    "role": "Accounts Payable Specialist",
+    "department": "Finance",
+    "email": "pooja.chopra@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-028",
+    "emp_id": "EMP-028",
+    "name": "Ashwin Sethi",
+    "display_name": "ashwin.sethi",
+    "role": "Social Media Specialist",
+    "department": "Communications",
+    "email": "ashwin.sethi@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-029",
+    "emp_id": "EMP-029",
+    "name": "Nandini Vaidya",
+    "display_name": "nandini.vaidya",
+    "role": "UX Designer",
+    "department": "Product",
+    "email": "nandini.vaidya@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-030",
+    "emp_id": "EMP-030",
+    "name": "Divya Shukla",
+    "display_name": "divya.shukla",
+    "role": "DMCA Operations Specialist",
+    "department": "Legal",
+    "email": "divya.shukla@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-031",
+    "emp_id": "EMP-031",
+    "name": "Arjun Sen",
+    "display_name": "arjun.sen",
+    "role": "Senior Account Manager",
+    "department": "Partnerships",
+    "email": "arjun.sen@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-032",
+    "emp_id": "EMP-032",
+    "name": "Rishabh Vaidya",
+    "display_name": "rishabh.vaidya",
+    "role": "Technical Recruiter",
+    "department": "HR",
+    "email": "rishabh.vaidya@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-033",
+    "emp_id": "EMP-033",
+    "name": "Esha Purohit",
+    "display_name": "esha.purohit",
+    "role": "QA Engineer",
+    "department": "Engineering",
+    "email": "esha.purohit@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-034",
+    "emp_id": "EMP-034",
+    "name": "Aditi Vaidya",
+    "display_name": "aditi.vaidya",
+    "role": "Build & Release Engineer",
+    "department": "Infrastructure",
+    "email": "aditi.vaidya@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-035",
+    "emp_id": "EMP-035",
+    "name": "Divya Chopra",
+    "display_name": "divya.chopra",
+    "role": "Partner Success Manager",
+    "department": "Partnerships",
+    "email": "divya.chopra@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-036",
+    "emp_id": "EMP-036",
+    "name": "Ashwin Kamble",
+    "display_name": "ashwin.kamble",
+    "role": "Content Moderator",
+    "department": "Trust & Safety",
+    "email": "ashwin.kamble@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-037",
+    "emp_id": "EMP-037",
+    "name": "Maya Khanna",
+    "display_name": "maya.khanna",
+    "role": "Payroll & Payouts Associate",
+    "department": "Finance",
+    "email": "maya.khanna@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-038",
+    "emp_id": "EMP-038",
+    "name": "Nikhil Chopra",
+    "display_name": "nikhil.chopra",
+    "role": "Creator Communications Associate",
+    "department": "Communications",
+    "email": "nikhil.chopra@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-039",
+    "emp_id": "EMP-039",
+    "name": "Shubham Joshi",
+    "display_name": "shubham.joshi",
+    "role": "Product Manager",
+    "department": "Product",
+    "email": "shubham.joshi@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-040",
+    "emp_id": "EMP-040",
+    "name": "Priya Sharma",
+    "display_name": "priya.sharma",
+    "role": "Finance Operations Lead",
+    "department": "Finance",
+    "email": "priya.sharma@mwi.in",
+    "is_admin": true
+  },
+  {
+    "user_id": "U-041",
+    "emp_id": "EMP-041",
+    "name": "Nikhil Pillai",
+    "display_name": "nikhil.pillai",
+    "role": "Compliance Analyst",
+    "department": "Legal",
+    "email": "nikhil.pillai@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-042",
+    "emp_id": "EMP-042",
+    "name": "Tarun Venkatesh",
+    "display_name": "tarun.venkatesh",
+    "role": "Technical Recruiter",
+    "department": "HR",
+    "email": "tarun.venkatesh@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-043",
+    "emp_id": "EMP-043",
+    "name": "Amrita Chatterjee",
+    "display_name": "amrita.chatterjee",
+    "role": "Platform Engineer",
+    "department": "Engineering",
+    "email": "amrita.chatterjee@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-044",
+    "emp_id": "EMP-044",
+    "name": "Ritika Srinivasan",
+    "display_name": "ritika.srinivasan",
+    "role": "Site Reliability Engineer",
+    "department": "Infrastructure",
+    "email": "ritika.srinivasan@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-045",
+    "emp_id": "EMP-045",
+    "name": "Uday Venkatesh",
+    "display_name": "uday.venkatesh",
+    "role": "Partner Success Manager",
+    "department": "Partnerships",
+    "email": "uday.venkatesh@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-046",
+    "emp_id": "EMP-046",
+    "name": "Pranav Khanna",
+    "display_name": "pranav.khanna",
+    "role": "Trust & Safety Analyst",
+    "department": "Trust & Safety",
+    "email": "pranav.khanna@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-047",
+    "emp_id": "EMP-047",
+    "name": "Lavanya Desai",
+    "display_name": "lavanya.desai",
+    "role": "Payroll & Payouts Associate",
+    "department": "Finance",
+    "email": "lavanya.desai@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-048",
+    "emp_id": "EMP-048",
+    "name": "Nisha Tiwari",
+    "display_name": "nisha.tiwari",
+    "role": "Social Media Specialist",
+    "department": "Communications",
+    "email": "nisha.tiwari@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-049",
+    "emp_id": "EMP-049",
+    "name": "Ishaan Joshi",
+    "display_name": "ishaan.joshi",
+    "role": "UX Designer",
+    "department": "Product",
+    "email": "ishaan.joshi@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-050",
+    "emp_id": "EMP-050",
+    "name": "Amrita Mahajan",
+    "display_name": "amrita.mahajan",
+    "role": "Legal Counsel",
+    "department": "Legal",
+    "email": "amrita.mahajan@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-051",
+    "emp_id": "EMP-051",
+    "name": "Sagar Bhat",
+    "display_name": "sagar.bhat",
+    "role": "People Operations Partner",
+    "department": "HR",
+    "email": "sagar.bhat@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-052",
+    "emp_id": "EMP-052",
+    "name": "Aarav Shetty",
+    "display_name": "aarav.shetty",
+    "role": "Backend Engineer",
+    "department": "Engineering",
+    "email": "aarav.shetty@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-053",
+    "emp_id": "EMP-053",
+    "name": "Pooja Shah",
+    "display_name": "pooja.shah",
+    "role": "Systems Engineer",
+    "department": "Infrastructure",
+    "email": "pooja.shah@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-054",
+    "emp_id": "EMP-054",
+    "name": "Devika Nair",
+    "display_name": "devika.nair",
+    "role": "Moderation Lead",
+    "department": "Trust & Safety",
+    "email": "devika.nair@mwi.in",
+    "is_admin": true
+  },
+  {
+    "user_id": "U-055",
+    "emp_id": "EMP-055",
+    "name": "Akash Subramanian",
+    "display_name": "akash.subramanian",
+    "role": "Partner Success Manager",
+    "department": "Partnerships",
+    "email": "akash.subramanian@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-056",
+    "emp_id": "EMP-056",
+    "name": "Sakshi Kulkarni",
+    "display_name": "sakshi.kulkarni",
+    "role": "Trust & Safety Analyst",
+    "department": "Trust & Safety",
+    "email": "sakshi.kulkarni@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-087",
+    "emp_id": "EMP-087",
+    "name": "Ananya Rao",
+    "display_name": "ananya.rao",
+    "role": "DevOps Engineer",
+    "department": "Infrastructure",
+    "email": "ananya.rao@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-104",
+    "emp_id": "EMP-104",
+    "name": "Rohan Verma",
+    "display_name": "rohan.verma",
+    "role": "Junior SRE",
+    "department": "Infrastructure",
+    "email": "rohan.verma@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-119",
+    "emp_id": "EMP-119",
+    "name": "Karan Malhotra",
+    "display_name": "karan.malhotra",
+    "role": "Trust & Safety Analyst",
+    "department": "Trust & Safety",
+    "email": "karan.malhotra@mwi.in",
+    "is_admin": false
+  },
+  {
+    "user_id": "U-125",
+    "emp_id": "EMP-125",
+    "name": "Sneha Kulkarni",
+    "display_name": "sneha.kulkarni",
+    "role": "PR & Comms Manager",
+    "department": "Communications",
+    "email": "sneha.kulkarni@mwi.in",
+    "is_admin": false
+  }
+]
