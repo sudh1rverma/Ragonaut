@@ -59,25 +59,28 @@ class SourceStore:
     def doc_unit(self, fname: str, loc: str) -> tuple[str | None, str | None]:
         """Resolve a DOC locator to (normalized_loc, text). Accepts p2 / page 2 / 2 / s4 / 4 / heading text."""
         doc = self.catalogue.get(fname)
-        if not doc:
+        loc = (loc or "").strip()
+        if not doc or not loc:
             return None, None
         units = doc["units"]
-        loc = (loc or "").strip()
-        if not loc:
-            first = next(iter(units))
-            return first, units[first]["text"]
-        cands = [loc]
+        if loc in units:
+            return loc, units[loc]["text"]
+
+        # Numeric locators must match a catalogue entry exactly after normalization.
+        section_number = r"\d+(?:\.\d+)*(?:-\d+)*"
         m = re.fullmatch(r"(?:p|page|pg\.?)\s*(\d+)", loc, re.IGNORECASE)
         if m:
-            cands.append(f"p{m.group(1)}")
-        m = re.fullmatch(r"(?:s|sec\.?|section|§)\s*([\d.]+)", loc, re.IGNORECASE)
-        if m:
-            cands.append(f"s{m.group(1).rstrip('.')}")
-        if re.fullmatch(r"[\d.]+", loc):
-            cands += [f"p{loc}", f"s{loc.rstrip('.')}"]
-        for c in cands:
-            if c in units:
-                return c, units[c]["text"]
+            key = f"p{m.group(1)}"
+            return (key, units[key]["text"]) if key in units else (None, None)
+        m = re.fullmatch(rf"(?:s|sec\.?|section|§)\s*({section_number})\.?", loc, re.IGNORECASE)
+        if m or re.fullmatch(rf"{section_number}\.?", loc):
+            number = m.group(1) if m else loc.rstrip(".")
+            if not m and loc.isdecimal() and f"p{number}" in units:
+                key = f"p{number}"
+            else:
+                key = f"s{number}"
+            return (key, units[key]["text"]) if key in units else (None, None)
+
         # heading text match (fuzzy)
         best, score = None, 0.0
         for k, u in units.items():
@@ -208,12 +211,12 @@ def verify_answer(answer: str, store: SourceStore, seen: set[str] | None = None,
                         rr = store.resolve("LOG", f"{f}:{i}")
                         rr.update(raw=raw, kind=kind, ref=f"{f}:{i}")
                         if seen is not None:
-                            rr["seen"] = _was_seen(rr["normalized"], seen)
+                            rr["seen"] = rr["normalized"] in seen
                         results.append(rr)
                         good.append(rr["normalized"])
                     continue
             if r.get("valid") and seen is not None:
-                r["seen"] = _was_seen(r["normalized"], seen)
+                r["seen"] = r["normalized"] in seen
             results.append(r)
             if r.get("valid"):
                 good.append(r["normalized"])
@@ -228,15 +231,6 @@ def verify_answer(answer: str, store: SourceStore, seen: set[str] | None = None,
     uniq = list(dict.fromkeys(r["normalized"] for r in valid))
     return {"answer": cleaned, "citations": uniq, "details": valid, "invalid": invalid,
             "unseen": [r["normalized"] for r in valid if r.get("seen") is False]}
-
-
-def _was_seen(norm: str, seen: set[str]) -> bool:
-    if norm in seen:
-        return True
-    m = re.match(r"\[DOC: ([^#\]]+)", norm)
-    if m:  # same file, any location counts as seen (pages are retrieved as chunks)
-        return any(s.startswith(f"[DOC: {m.group(1)}") for s in seen)
-    return False
 
 
 def collect_seen(text: str, store: SourceStore) -> set[str]:
