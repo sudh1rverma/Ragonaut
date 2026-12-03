@@ -49,9 +49,9 @@ class Settings:
 
     # ---------- LLM ----------
     # provider: anthropic | openai  (openai = any OpenAI-compatible endpoint: OpenAI, Ollama, vLLM, LM Studio, Groq...)
-    llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "anthropic"))
-    llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "claude-sonnet-5-5"))
-    openai_base_url: str = field(default_factory=lambda: _env("OPENAI_BASE_URL", "http://localhost:11434/v1"))
+    llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "openai"))
+    llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "gemini-3.5-flash-lite"))
+    openai_base_url: str = field(default_factory=lambda: _env("OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"))
     openai_api_key: str = field(default_factory=lambda: _env("OPENAI_API_KEY", "ollama"))
     llm_temperature: float = field(default_factory=lambda: float(_env("LLM_TEMPERATURE", "0")))
     llm_max_tokens: int = field(default_factory=lambda: int(_env("LLM_MAX_TOKENS", "4096")))

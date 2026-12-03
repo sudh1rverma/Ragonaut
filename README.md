@@ -18,7 +18,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Open `.env` and fill in `OPENAI_API_KEY` with your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). The app uses Google's OpenAI-compatible endpoint, so the adapter and key field use OpenAI names. The configured model is `gemini-3.8-flash`, as in the team's baseline. Set `LLM_MODEL` if your Gemini account uses a different model that supports tool calling. Keep `.env` out of Git.
+Open `.env` and fill in `OPENAI_API_KEY` with your Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). The app uses Google's OpenAI-compatible endpoint, so the adapter and key field use OpenAI names. The default model is `gemini-3.5-flash-lite`. Set `LLM_MODEL` if your Gemini account uses a different model that supports tool calling. Keep `.env` out of Git.
 
 Build the local search index, run the offline smoke test, and start the app.
 
@@ -28,7 +28,7 @@ python tests/test_agent_plumbing.py
 streamlit run app.py
 ```
 
-Open [the app](http://localhost:8501). The dataset lives in `data/mwi_dataset-main/`. Indexing and the scripted smoke test run without calling Gemini. Live answers require a valid key and internet access. Each person running from a fresh clone supplies their own key.
+Open [the app](http://localhost:8501). The dataset lives in `data/mwi_dataset-main/`. Indexing and the scripted smoke test run without calling Gemini. Live answers require a valid key and internet access. Each person running from a fresh clone supplies their own key. The sidebar keeps conversations for the current browser session. **New chat** starts a separate conversation, and **Clear chat** empties the selected conversation.
 
 ## Competition batch mode
 
@@ -119,6 +119,6 @@ python tests/fake_openai_server.py 8765 &   # then LLM_PROVIDER=openai OPENAI_BA
 ## Tips for the competition
 
 - Put exact IDs in your questions when you have them (CR-208, PAY-8801, INC-2026-019). They trigger the exact-match path.
-- For hard multi-hop questions, raise **Max agent steps** to 10–12 and compare the results with your current Gemini model.
-- Every answer's trace panel shows the SQL and tool calls behind it, which helps when you want to check an answer by hand.
+- For hard multi-hop questions, set `MAX_AGENT_STEPS` to 10–12 in `.env` and compare the results with your current Gemini model.
+- Open **Sources** to check the evidence cited in an answer.
 - DOCX, MD and TXT files have no pages, so they are cited by section (e.g. `Partner_Contract_Guidelines.docx#s3.1`). If the organizers want a different locator style for those files, change `_section_id` in `rag/loaders.py`.
