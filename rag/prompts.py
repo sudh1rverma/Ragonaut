@@ -25,7 +25,7 @@ ANSWER_FORMAT = """ANSWER FORMAT (markdown):
 - <atomic factual claim> [CITATION] [CITATION]
 - ... (every bullet must carry at least one citation; cover every hop of the reasoning: facts, the governing policy/rule, and any communication that explains or contradicts it)
 
-**Gaps / caveats:** <only if something could not be verified — say so plainly; never fill gaps with assumptions>
+If a fact could not be verified, say so in the Answer and avoid assumptions. Use only the Answer and Evidence headings.
 If the dataset has no evidence for the question, say "The dataset does not contain evidence for ..." and list what you checked."""
 
 AGENT_STRATEGY = """HOW TO INVESTIGATE:
